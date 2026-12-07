@@ -42,6 +42,13 @@ export const NAV_LINKS = [
   { href: '#contact', label: 'צרו קשר' },
 ];
 
+// Pages the main bar cannot fit. Shown in the mobile header and the menu.
+// Paths are relative to the site root, like FOOTER_PAGES.
+export const GUIDE_NAV = [
+  { href: 'pilates-pregnancy/', label: 'פילאטיס בהריון' },
+  { href: 'pilates-postnatal/', label: 'פילאטיס אחרי לידה' },
+];
+
 export const HERO = {
   eyebrow: 'רתם · מדריכת פילאטיס עצמאית · עמק יזרעאל',
   officialName: 'RK Pilates Studio',
@@ -379,15 +386,27 @@ export const FOOTER_PAGES: { href: string; label: string }[] = [
 
 // Linked from the home page. The exercise catalogs describe how a movement
 // is done; the pregnancy and postnatal pages are safety guides, not prescriptions.
-export const GUIDES: { eyebrow: string; title: string; intro: string; items: { href: string; label: string; text: string }[] } = {
+export const GUIDES: {
+  eyebrow: string;
+  title: string;
+  intro: string;
+  items: { href: string; label: string; text: string }[];
+  anchors: { href: string; label: string }[];
+} = {
   eyebrow: 'ספרייה ומדריכים',
   title: 'תרגילים לפי נושא',
   intro: 'עמודים בעברית עם הסבר קצר וקישור לתרגילים. בהריון ואחרי לידה: עקרונות זהירות וטבלת התאמה לכל תרגיל, שרתם אישרה.',
   items: [
-    { href: 'exercises/chair/', label: 'פילאטיס כיסא', text: 'תרגילי Wunda Chair: דוושה, קפיצים, וביצוע בעברית.' },
-    { href: 'exercises/mat/', label: 'תרגילי פילאטיס מזרן', text: 'הרפרטואר על המזרן, עם שלבי ביצוע ונשימה.' },
-    { href: 'pilates-pregnancy/', label: 'פילאטיס בהריון', text: 'מזרן ומכשירים בהריון: מה עדיף להימנע ממנו ומה דורש התאמה. רק באישור רופא/ה.' },
+    { href: 'exercises/chair/', label: 'פילאטיס כיסא', text: 'תרגילי כיסא פילאטיס (Wunda Chair): דוושה, קפיצים, וכל תרגיל בעמוד משלו.' },
+    { href: 'exercises/mat/', label: 'תרגילי פילאטיס מזרן', text: 'תרגילים פילאטיס מזרן: הרפרטואר על המזרן, כל תרגיל בעמוד עם שלבי ביצוע ונשימה.' },
+    { href: 'pilates-pregnancy/', label: 'פילאטיס בהריון', text: 'פילאטיס מכשירים בהריון ופילאטיס לנשים בהריון: מה עדיף להימנע ממנו ומה דורש התאמה. רק באישור רופא/ה.' },
     { href: 'pilates-postnatal/', label: 'פילאטיס אחרי לידה', text: 'חזרה הדרגתית אחרי אישור רפואי, לא תוכנית שיקום.' },
+  ],
+  anchors: [
+    { href: 'pilates-pregnancy/', label: 'פילאטיס בהריון' },
+    { href: 'pilates-pregnancy/', label: 'פילאטיס מכשירים בהריון' },
+    { href: 'pilates-pregnancy/', label: 'פילאטיס לנשים בהריון' },
+    { href: 'pilates-postnatal/', label: 'פילאטיס אחרי לידה' },
   ],
 };
 
@@ -405,6 +424,7 @@ export const UI = {
   skipToContent: 'דילוג לתוכן',
   toTop: 'לראש העמוד',
   mainNav: 'ניווט ראשי',
+  guideNav: 'מדריכים',
   footerNav: 'ניווט תחתון',
   openMenu: 'פתיחת התפריט',
   closeMenu: 'סגירת התפריט',
@@ -507,6 +527,7 @@ export const HE = {
   CONTACT,
   PHOTOS,
   NAV_LINKS,
+  GUIDE_NAV,
   HERO,
   PRINCIPLES_TICKER,
   ABOUT,

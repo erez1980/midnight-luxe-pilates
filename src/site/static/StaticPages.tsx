@@ -76,10 +76,12 @@ function Shell({ root, children, breadcrumbs }: { root: string; children: React.
             <span className="whitespace-nowrap font-display text-xl font-medium text-gold-deep">{BRAND.name}</span>
           </a>
           <nav className="hidden items-center gap-7 text-[15px] text-muted md:flex" aria-label={UI.mainNav}>
-            <a href={`${root}#about`} className="hover:text-ink">על רתם</a>
-            <a href={`${root}#book`} className="hover:text-ink">הזמנות ואירועים</a>
-            <a href={`${root}exercises/`} className="hover:text-ink">ספריית תרגילים</a>
-            <a href={`${root}app/`} className="hover:text-ink">כלי בניית שיעורים</a>
+            <a href={`${root}#about`} className="whitespace-nowrap hover:text-ink">על רתם</a>
+            <a href={`${root}#book`} className="whitespace-nowrap hover:text-ink">הזמנות ואירועים</a>
+            <a href={`${root}pilates-pregnancy/`} className="whitespace-nowrap hover:text-ink max-xl:hidden">פילאטיס בהריון</a>
+            <a href={`${root}pilates-postnatal/`} className="whitespace-nowrap hover:text-ink max-xl:hidden">פילאטיס אחרי לידה</a>
+            <a href={`${root}exercises/`} className="whitespace-nowrap hover:text-ink">ספריית תרגילים</a>
+            <a href={`${root}app/`} className="whitespace-nowrap hover:text-ink">כלי בניית שיעורים</a>
           </nav>
           <a
             href={whatsappHref(CONTACT.whatsappGreeting)}
@@ -167,7 +169,7 @@ function ExerciseLink({ ex, root, meta = true }: { ex: Exercise; root: string; m
 
 // Conditions that have a guide page of their own.
 const CONDITION_GUIDE: Partial<Record<ConditionId, { href: string; title: string }>> = {
-  pregnancy: { href: 'pilates-pregnancy/', title: 'פילאטיס בהריון: מזרן ומכשירים' },
+  pregnancy: { href: 'pilates-pregnancy/', title: 'פילאטיס בהריון' },
   postnatal: { href: 'pilates-postnatal/', title: 'פילאטיס אחרי לידה' },
 };
 
@@ -343,7 +345,7 @@ export function ExerciseIndexPage({ all, root }: { all: Exercise[]; root: string
           {[
             ['exercises/mat/', 'תרגילי פילאטיס מזרן'],
             ['exercises/chair/', 'פילאטיס כיסא'],
-            ['pilates-pregnancy/', 'תרגילי פילאטיס בהריון'],
+            ['pilates-pregnancy/', 'פילאטיס בהריון'],
             ['pilates-postnatal/', 'פילאטיס אחרי לידה'],
             ['exercises/stretching/', 'פילאטיס מתיחות'],
           ].map(([href, label]) => (
@@ -541,6 +543,45 @@ const DIFFICULTY_GROUPS: { key: Exercise['difficulty']; label: string }[] = [
   { key: 'advanced', label: 'למתקדמים' },
 ];
 
+function ChoiceLinks({ root, links }: { root: string; links: NonNullable<Landing['choices']> }) {
+  return (
+    <nav className="mt-14" aria-label="בחירת עמוד">
+      <h2 className="font-display text-3xl font-light text-ink">לאן ממשיכים</h2>
+      <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+        {links.map((item) => (
+          <li key={item.anchor} className="rounded-2xl border border-line bg-white/60 px-4 py-4">
+            <a href={`${root}${item.href}`} className="font-display text-2xl text-ink underline decoration-gold/60 underline-offset-4 hover:text-sage hover:decoration-sage">
+              {item.anchor}
+            </a>
+            <p className="mt-2 text-sm leading-relaxed text-muted">{item.text}</p>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
+
+function FeaturedExercises({ ids, all, root }: { ids: string[]; all: Exercise[]; root: string }) {
+  const list = ids.map((id) => {
+    const ex = all.find((item) => item.id === id);
+    if (!ex) throw new Error(`featured exercise ${id} is not in the library`);
+    return ex;
+  });
+  return (
+    <section className="mt-14">
+      <h2 className="font-display text-3xl font-light text-ink">תרגילים לדוגמה</h2>
+      <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted">
+        כל קישור נפתח לעמוד של התרגיל, עם שלבי ביצוע ונשימה. זו התחלה מתוך הספרייה, לא שיעור מוכן. הרשימה המלאה בהמשך העמוד.
+      </p>
+      <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {list.map((ex) => (
+          <li key={ex.id}><ExerciseLink ex={ex} root={root} /></li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 export function LandingPage({ page, all, root }: { page: Landing; all: Exercise[]; root: string }) {
   const ctaHref = page.cta.message ? whatsappHref(page.cta.message) : `${root}app/`;
   return (
@@ -564,6 +605,9 @@ export function LandingPage({ page, all, root }: { page: Landing; all: Exercise[
           {page.cta.label}
         </a>
       </header>
+
+      {page.choices && page.choices.length > 0 && <ChoiceLinks root={root} links={page.choices} />}
+      {page.featured && page.featured.length > 0 && <FeaturedExercises ids={page.featured} all={all} root={root} />}
 
       <div className="mt-14 grid gap-6 md:grid-cols-2">
         {page.sections.map((s) => (

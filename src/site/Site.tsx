@@ -338,7 +338,7 @@ function ContactChannels({
 // ---------- sections ----------
 
 function Header() {
-  const { BRAND, NAV_LINKS, APP_PROMO, UI, APP_URL, EMBLEM_LIGHT, BOOK, CONTACT_LABEL, bookLinkProps, ASSET } = useSite();
+  const { BRAND, NAV_LINKS, GUIDE_NAV, APP_PROMO, UI, APP_URL, EMBLEM_LIGHT, BOOK, CONTACT_LABEL, bookLinkProps, ASSET } = useSite();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
@@ -445,9 +445,30 @@ function Header() {
         </div>
       </div>
 
+      <nav
+        className={`${open ? 'hidden' : 'flex'} gap-x-5 overflow-x-auto border-t border-line/70 bg-ivory/90 px-5 py-2.5 text-sm`}
+        aria-label={UI.guideNav}
+      >
+        {GUIDE_NAV.map((link) => (
+          <a key={link.href} href={`${ASSET}${link.href}`} className="whitespace-nowrap py-1 text-ink hover:text-sage">
+            {link.label}
+          </a>
+        ))}
+      </nav>
+
       {open && (
         <div id="mobile-menu" className="h-[calc(100dvh-72px)] overflow-y-auto bg-ivory px-6 pb-10 pt-6 xl:hidden">
           <nav className="flex flex-col" aria-label={UI.mainNav}>
+            {GUIDE_NAV.map((link) => (
+              <a
+                key={link.href}
+                href={`${ASSET}${link.href}`}
+                onClick={() => setOpen(false)}
+                className="border-b border-line py-5 font-display text-3xl text-ink"
+              >
+                {link.label}
+              </a>
+            ))}
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
@@ -485,7 +506,7 @@ function Header() {
 function Hero() {
   const { BRAND, PHOTOS, HERO, UI, APP_URL, ASSET } = useSite();
   return (
-    <section id="top" className="relative overflow-hidden pt-[72px]">
+    <section id="top" className="relative overflow-hidden pt-[116px]">
       {/* Soft ambient light — the "breathing" studio feel. */}
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
         <div className="breathe absolute -top-32 left-[-10%] h-[520px] w-[520px] rounded-full bg-sage-light/25 blur-3xl" />
@@ -740,7 +761,7 @@ const CLASS_ICON: Record<string, React.ComponentType<{ className?: string }>> = 
 };
 
 function Guides() {
-  const { GUIDES, ASSET } = useSite();
+  const { GUIDES, UI, ASSET } = useSite();
   if (!GUIDES.items.length) return null;
   return (
     <section className="bg-ivory py-16 md:py-24" aria-labelledby="guides-title">
@@ -758,6 +779,15 @@ function Guides() {
             </li>
           ))}
         </ul>
+        {GUIDES.anchors.length > 0 && (
+          <nav className="mt-6 flex flex-wrap gap-x-5 gap-y-2" aria-label={UI.guideNav}>
+            {GUIDES.anchors.map((link) => (
+              <a key={link.label} href={`${ASSET}${link.href}`} className="py-1 text-sage underline decoration-gold/50 underline-offset-4 hover:decoration-sage">
+                {link.label}
+              </a>
+            ))}
+          </nav>
+        )}
       </div>
     </section>
   );
