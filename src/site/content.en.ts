@@ -34,6 +34,11 @@ export const EN: SiteContent = {
     { href: '#contact', label: 'Contact' },
   ],
 
+  GUIDE_NAV: [
+    { href: 'pilates-pregnancy/', label: 'Prenatal Pilates' },
+    { href: 'pilates-postnatal/', label: 'Postnatal Pilates' },
+  ],
+
   HERO: {
     eyebrow: 'Rotem · Pilates instructor · Israel',
     officialName: 'RK Pilates Studio',
@@ -210,10 +215,14 @@ export const EN: SiteContent = {
     title: 'Hebrew exercise guides',
     intro: 'These pages are in Hebrew. They explain a topic and link into the exercise library. The prenatal and postnatal pages are safety notes, not a list of exercises to do.',
     items: [
-      { href: 'exercises/chair/', label: 'Chair Pilates', text: 'Wunda Chair exercises, with steps and breathing.' },
-      { href: 'exercises/mat/', label: 'Mat Pilates exercises', text: 'The mat repertoire, one page per exercise.' },
-      { href: 'pilates-pregnancy/', label: 'Pilates in pregnancy', text: 'Mat and apparatus, only with a doctor’s approval.' },
+      { href: 'exercises/chair/', label: 'Chair Pilates', text: 'Wunda Chair exercises, each on its own page with steps and breathing.' },
+      { href: 'exercises/mat/', label: 'Mat Pilates exercises', text: 'The mat repertoire, one page per exercise, with steps and breathing.' },
+      { href: 'pilates-pregnancy/', label: 'Pilates in pregnancy', text: 'Mat and apparatus: what to avoid and what to modify. Only with a doctor’s approval.' },
       { href: 'pilates-postnatal/', label: 'Postnatal Pilates', text: 'A gradual return after medical clearance, not a rehab plan.' },
+    ],
+    anchors: [
+      { href: 'pilates-pregnancy/', label: 'Pilates in pregnancy' },
+      { href: 'pilates-postnatal/', label: 'Postnatal Pilates' },
     ],
   },
 
@@ -229,6 +238,7 @@ export const EN: SiteContent = {
     skipToContent: 'Skip to content',
     toTop: 'back to top',
     mainNav: 'Main navigation',
+    guideNav: 'Guides',
     footerNav: 'Footer navigation',
     openMenu: 'Open menu',
     closeMenu: 'Close menu',
