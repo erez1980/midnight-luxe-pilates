@@ -18,10 +18,17 @@ const ssr = await import(pathToFileURL(path.join(SSR_DIR, 'entry-server.js')).hr
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const jsonLdTag = (data) => `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
-const clip = (text, max = 165) => {
-  if (text.length <= max) return text;
-  const cut = text.slice(0, max);
-  return `${cut.slice(0, cut.lastIndexOf(' '))}…`;
+if (typeof ssr.clipMetaDescription !== 'function' || typeof ssr.metaDescriptionProblem !== 'function') {
+  throw new Error('entry-server is missing meta description helpers');
+}
+const publishedDescription = (html, file) => {
+  const match = html.match(/<meta name="description" content="([^"]*)"/);
+  if (!match) throw new Error(`${file}: meta description missing`);
+  return match[1].replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+};
+const assertMetaDescription = (file, description) => {
+  const problem = ssr.metaDescriptionProblem(description);
+  if (problem) throw new Error(`${file}: meta description ${problem}`);
 };
 
 // ---- home pages: inject the rendered markup and the structured data ----
@@ -34,6 +41,7 @@ for (const [lang, file] of [['he', 'index.html'], ['en', 'en/index.html']]) {
   }
   page = page.replace('<div id="root"></div>', () => `<div id="root">${html}</div>`);
   page = page.replace('<!--structured-data-->', () => jsonLdTag(jsonLd));
+  assertMetaDescription(file, publishedDescription(page, file));
   fs.writeFileSync(target, page);
 }
 
@@ -102,9 +110,13 @@ function staticDocument({ root, url, title, description, html, jsonLd, robots = 
 
 const pages = ssr.renderStaticPages();
 const seen = new Set();
+const metaProblems = [];
 for (const page of pages) {
   if (seen.has(page.path)) throw new Error(`duplicate page path ${page.path}`);
   seen.add(page.path);
+  const description = ssr.clipMetaDescription(page.description);
+  const problem = ssr.metaDescriptionProblem(description);
+  if (problem) metaProblems.push(`${page.path}: ${problem}`);
   const depth = page.path.split('/').filter(Boolean).length;
   const out = path.join(DIST, page.path, 'index.html');
   fs.mkdirSync(path.dirname(out), { recursive: true });
@@ -114,11 +126,14 @@ for (const page of pages) {
       root: '../'.repeat(depth),
       url: `${ORIGIN}/${page.path}`,
       title: page.title,
-      description: clip(page.description),
+      description,
       html: page.html,
       jsonLd: page.jsonLd,
     })
   );
+}
+if (metaProblems.length) {
+  throw new Error(`meta description length:\n${metaProblems.join('\n')}`);
 }
 
 // GitHub Pages serves 404.html for any missing path, so it uses root-absolute links.

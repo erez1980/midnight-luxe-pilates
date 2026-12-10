@@ -43,3 +43,10 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./dist
           publish_branch: gh-pages
+
+      # Production only. pull_request builds must not ping IndexNow; the script
+      # also refuses unless this is GitHub Actions on a push or workflow_dispatch
+      # of main (pull_request_target can report ref=main, so the event is checked too).
+      - name: Submit sitemap URLs to IndexNow
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+        run: node scripts/indexnow.mjs
