@@ -6,9 +6,11 @@ import { EN } from './content.en';
 import { homeStructuredData, faqPage, personAndBusiness, lessonBuilderApp, areaServed, SITE_ORIGIN } from './seo';
 import { llmsTxt } from './llms';
 import { INITIAL_EXERCISES } from '../data';
-import { EXERCISE_DESCRIPTIONS } from './static/exerciseDescriptions';
-import { APPARATUS, PUBLISH_CONDITION_TABLES, ExerciseIndexPage, ExercisePage, LandingPage, LegalDocumentPage, NotFoundPage, apparatusPath, exerciseSlug, exercisesForApparatus, exercisesForCategories } from './static/StaticPages';
+import { LEGAL_PAGES, indexableStaticMeta } from './indexableMeta';
+import { APPARATUS, ExerciseIndexPage, ExercisePage, LandingPage, LegalDocumentPage, NotFoundPage, apparatusPath, exerciseSlug, exercisesForApparatus, exercisesForCategories } from './static/StaticPages';
 import { LANDINGS } from './static/landings';
+
+export { clipMetaDescription, metaDescriptionProblem } from './metaDescription';
 
 // Server entry used only at build time (scripts/prerender.mjs). The home
 // pages are rendered to HTML that the client bundle hydrates; the extra pages
@@ -47,22 +49,15 @@ export interface StaticPage {
 
 const pageRoot = (path: string) => '../'.repeat(path.split('/').filter(Boolean).length);
 
-const LEVEL_PHRASE = { beginner: 'למתחילים', intermediate: 'ברמה בינונית', advanced: 'למתקדמים' } as const;
-
-function exerciseMetaDescription(ex: (typeof INITIAL_EXERCISES)[number]) {
-  const custom = EXERCISE_DESCRIPTIONS[ex.id];
-  if (custom) return custom;
-  const benefits = ex.benefits.replace(/[.\s]+$/, '');
-  const apparatus = APPARATUS[ex.apparatus].label;
-  const muscles = ex.targetMuscles.slice(0, 2).join(' ו');
-  // Lead with what the searcher gets (how to do it), then the specifics that
-  // make the snippet stand out: apparatus, level and the main muscles.
-  return `איך מבצעים ${ex.name}, תרגיל פילאטיס ${apparatus} ${LEVEL_PHRASE[ex.difficulty]}: ${benefits}. שלבי ביצוע ונשימה${muscles ? `, עבודה על ${muscles}` : ''}.`;
-}
-
 export function renderStaticPages(): StaticPage[] {
   const all = INITIAL_EXERCISES;
   const pages: StaticPage[] = [];
+  const metaByPath = new Map(indexableStaticMeta().map((page) => [page.path, page]));
+  const metaFor = (path: string) => {
+    const meta = metaByPath.get(path);
+    if (!meta) throw new Error(`missing indexable meta for ${path}`);
+    return meta;
+  };
 
   for (const page of LANDINGS) {
     const path = `${page.slug}/`;
@@ -80,10 +75,11 @@ export function renderStaticPages(): StaticPage[] {
       ...(page.parent ? [{ name: page.parent.label, url: `${SITE_ORIGIN}/${page.parent.href}` }] : []),
       { name: page.h1 },
     ];
+    const meta = metaFor(path);
     pages.push({
       path,
-      title: page.title,
-      description: page.description,
+      title: meta.title,
+      description: meta.description,
       html: renderToStaticMarkup(<LandingPage page={page} all={all} root={pageRoot(path)} />),
       jsonLd: {
         '@context': 'https://schema.org',
@@ -94,7 +90,7 @@ export function renderStaticPages(): StaticPage[] {
             '@id': `${url}#webpage`,
             url,
             name: page.h1,
-            description: page.description,
+            description: meta.description,
             inLanguage: 'he-IL',
             isPartOf: { '@id': `${SITE_ORIGIN}/#website` },
             about: { '@id': page.app ? `${SITE_ORIGIN}/app/#app` : `${SITE_ORIGIN}/#business` },
@@ -130,11 +126,11 @@ export function renderStaticPages(): StaticPage[] {
     });
   }
 
+  const exerciseIndex = metaFor('exercises/');
   pages.push({
     path: 'exercises/',
-    title: 'ספריית תרגילי פילאטיס: מזרן, כיסא ומכשירים | פילאטיס בתנועה',
-    description:
-      `ספריית תרגילי פילאטיס בעברית: מזרן, רפורמר, קדילק, כיסא ואביזרים. לכל תרגיל ביצוע, נשימה ושרירים עיקריים${PUBLISH_CONDITION_TABLES ? ', והתאמה לגב תחתון, הריון ואחרי לידה' : ''}.`,
+    title: exerciseIndex.title,
+    description: exerciseIndex.description,
     html: renderToStaticMarkup(<ExerciseIndexPage all={all} root={pageRoot('exercises/')} />),
     jsonLd: {
       '@context': 'https://schema.org',
@@ -164,10 +160,11 @@ export function renderStaticPages(): StaticPage[] {
     const url = `${SITE_ORIGIN}/exercises/${slug}/`;
     const apparatus = APPARATUS[ex.apparatus].label;
     const hubPath = apparatusPath(ex.apparatus);
-    const description = exerciseMetaDescription(ex);
+    const meta = metaFor(`exercises/${slug}/`);
+    const description = meta.description;
     pages.push({
       path: `exercises/${slug}/`,
-      title: `${ex.name}: איך מבצעים | תרגיל פילאטיס ${apparatus}`,
+      title: meta.title,
       description,
       html: renderToStaticMarkup(<ExercisePage ex={ex} all={all} root={pageRoot(`exercises/${slug}/`)} />),
       jsonLd: {
@@ -213,28 +210,13 @@ export function renderStaticPages(): StaticPage[] {
     });
   }
 
-  const legal = [
-    {
-      path: 'privacy/',
-      kind: 'privacy' as const,
-      title: 'מדיניות פרטיות | פילאטיס בתנועה',
-      name: 'מדיניות פרטיות',
-      description: 'מדיניות הפרטיות של פילאטיס בתנועה: איזה מידע נאסף באתר ובכלי השיעורים, איך הוא נשמר, ולשם מה הוא משמש. המידע אינו נמכר ואינו מועבר לפרסום.',
-    },
-    {
-      path: 'terms/',
-      kind: 'terms' as const,
-      title: 'תנאי שימוש | פילאטיס בתנועה',
-      name: 'תנאי שימוש',
-      description: 'תנאי השימוש באתר פילאטיס בתנועה: כלי לבניית שיעורים למדריכות, בעלות על המערכים, שיתוף בקישור ציבורי, והגבלת אחריות. הגלישה מהווה הסכמה.',
-    },
-  ];
-  for (const page of legal) {
+  for (const page of LEGAL_PAGES) {
     const url = `${SITE_ORIGIN}/${page.path}`;
+    const meta = metaFor(page.path);
     pages.push({
       path: page.path,
-      title: page.title,
-      description: page.description,
+      title: meta.title,
+      description: meta.description,
       html: renderToStaticMarkup(<LegalDocumentPage kind={page.kind} root={pageRoot(page.path)} />),
       jsonLd: {
         '@context': 'https://schema.org',
@@ -244,7 +226,7 @@ export function renderStaticPages(): StaticPage[] {
             '@id': `${url}#webpage`,
             url,
             name: page.name,
-            description: page.description,
+            description: meta.description,
             inLanguage: 'he-IL',
             isPartOf: { '@id': `${SITE_ORIGIN}/#website` },
           },
@@ -255,6 +237,10 @@ export function renderStaticPages(): StaticPage[] {
         ],
       },
     });
+  }
+
+  for (const path of metaByPath.keys()) {
+    if (!pages.some((page) => page.path === path)) throw new Error(`indexable meta ${path} was not rendered`);
   }
 
   return pages;
