@@ -47,6 +47,9 @@ jobs:
       # Production only. pull_request builds must not ping IndexNow; the script
       # also refuses unless this is GitHub Actions on a push or workflow_dispatch
       # of main (pull_request_target can report ref=main, so the event is checked too).
+      # Non-fatal: the site is already published above, so a rejected ping
+      # (e.g. Bing 403 SiteVerificationNotCompleted) must not turn the deploy red.
       - name: Submit sitemap URLs to IndexNow
         if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+        continue-on-error: true
         run: node scripts/indexnow.mjs
