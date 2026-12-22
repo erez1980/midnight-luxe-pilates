@@ -45,6 +45,8 @@ export interface StaticPage {
   html: string;
   jsonLd: object;
   image?: string;
+  robots?: string;
+  noindex?: boolean;
 }
 
 const pageRoot = (path: string) => '../'.repeat(path.split('/').filter(Boolean).length);
@@ -75,12 +77,14 @@ export function renderStaticPages(): StaticPage[] {
       ...(page.parent ? [{ name: page.parent.label, url: `${SITE_ORIGIN}/${page.parent.href}` }] : []),
       { name: page.h1 },
     ];
-    const meta = metaFor(path);
+    const meta = page.noindex ? { title: page.title, description: page.description } : metaFor(path);
     pages.push({
       path,
       title: meta.title,
       description: meta.description,
       html: renderToStaticMarkup(<LandingPage page={page} all={all} root={pageRoot(path)} />),
+      noindex: Boolean(page.noindex),
+      robots: page.noindex ? 'noindex, follow' : undefined,
       jsonLd: {
         '@context': 'https://schema.org',
         '@graph': [
