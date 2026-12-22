@@ -54,6 +54,7 @@
 - מרנדר מראש את דף הבית (עברית ואנגלית) ל-HTML. הדפדפן "מחייה" אותו (hydrate), כך שמנועי חיפוש ותצוגות מקדימות רואים תוכן אמיתי.
 - מזריק נתונים מובנים (JSON-LD) מתוך `src/site/seo.ts`: העסק, רתם, התעודות והשאלות הנפוצות.
 - מייצר עמודי נחיתה בעברית מתוך `src/site/static/landings.ts`: `/pilates-events/`, `/private-pilates/`, `/pilates-pregnancy/`, `/pilates-postnatal/`, `/pilates-pregnancy-postnatal/`, `/exercises/mat/`, `/exercises/chair/` ו-`/pilates-lesson-builder/`.
+- `/pilates-pregnancy-postnatal/` נשאר חי לקישורים ישנים, מסומן `noindex, follow` ואינו ב-sitemap. מדריכי החיפוש הם `/pilates-pregnancy/` ו-`/pilates-postnatal/`.
 - מייצר ספריית תרגילים ציבורית: `/exercises/`, ועמוד לכל תרגיל מתוך `src/data.ts`.
 - `/app/` מסומן `noindex` ואינו ב-sitemap. העמוד הציבורי על הכלי הוא `/pilates-lesson-builder/`.
 - `/privacy/` ו-`/terms/` הם עמודים סטטיים עם אותו נוסח משפטי כמו באפליקציה, והם כן ב-sitemap.

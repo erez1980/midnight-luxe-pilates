@@ -597,16 +597,29 @@ export function LandingPage({ page, all, root }: { page: Landing; all: Exercise[
         <p className="text-sm font-medium text-gold-deep">{page.eyebrow}</p>
         <h1 className="mt-3 font-display text-4xl font-light leading-tight text-ink md:text-6xl">{page.h1}</h1>
         <p className="mt-5 text-lg leading-relaxed text-muted">{page.intro}</p>
-        <a
-          href={ctaHref}
-          {...(page.cta.message ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-          className="mt-8 inline-flex items-center justify-center rounded-full bg-sage px-7 py-3.5 font-medium text-white hover:bg-sage-deep"
-        >
-          {page.cta.label}
-        </a>
+        {!page.choices?.length && (
+          <a
+            href={ctaHref}
+            {...(page.cta.message ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+            className="mt-8 inline-flex items-center justify-center rounded-full bg-sage px-7 py-3.5 font-medium text-white hover:bg-sage-deep"
+          >
+            {page.cta.label}
+          </a>
+        )}
       </header>
 
       {page.choices && page.choices.length > 0 && <ChoiceLinks root={root} links={page.choices} />}
+      {page.choices && page.choices.length > 0 && (
+        <p className="mt-8">
+          <a
+            href={ctaHref}
+            {...(page.cta.message ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+            className="inline-flex items-center justify-center rounded-full bg-sage px-7 py-3.5 font-medium text-white hover:bg-sage-deep"
+          >
+            {page.cta.label}
+          </a>
+        </p>
+      )}
       {page.featured && page.featured.length > 0 && <FeaturedExercises ids={page.featured} all={all} root={root} />}
 
       <div className="mt-14 grid gap-6 md:grid-cols-2">

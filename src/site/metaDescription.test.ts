@@ -5,6 +5,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { clipMetaDescription, META_DESCRIPTION_MAX, META_DESCRIPTION_MIN, metaDescriptionProblem } from './metaDescription.ts'
 import { indexableStaticMeta } from './indexableMeta.ts'
+import { LANDINGS } from './static/landings.ts'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 
@@ -57,4 +58,17 @@ test('every indexable meta description is between 110 and 160 characters', () =>
   assert.deepEqual(problems, [])
   // Home (he + en) plus the static library. Guards against the list going empty.
   assert.ok(pages.length > 50, `expected the full indexable set, got ${pages.length}`)
+})
+
+test('the pregnancy/postnatal chooser stays live but is not indexable', () => {
+  const chooser = LANDINGS.find((page) => page.slug === 'pilates-pregnancy-postnatal')
+  assert.ok(chooser?.noindex, 'chooser landing must set noindex')
+  assert.equal(
+    indexableStaticMeta().some((page) => page.path === 'pilates-pregnancy-postnatal/'),
+    false,
+  )
+  assert.equal(
+    LANDINGS.some((page) => page.related?.some((link) => link.href === 'pilates-pregnancy-postnatal/')),
+    false,
+  )
 })

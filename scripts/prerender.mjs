@@ -129,6 +129,7 @@ for (const page of pages) {
       description,
       html: page.html,
       jsonLd: page.jsonLd,
+      ...(page.robots ? { robots: page.robots } : {}),
     })
   );
 }
@@ -158,7 +159,7 @@ const urls = [
   }),
   entry(`${ORIGIN}/en/`, { extra: `${alternates}\n`, images: [`${ORIGIN}/og-image-en.jpg`] }),
   // /app/ is noindex (app/index.html). The public page is /pilates-lesson-builder/.
-  ...pages.map((p) => entry(`${ORIGIN}/${p.path}`)),
+  ...pages.filter((p) => !p.noindex).map((p) => entry(`${ORIGIN}/${p.path}`)),
 ];
 fs.writeFileSync(
   path.join(DIST, 'sitemap.xml'),

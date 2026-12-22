@@ -1,3 +1,10 @@
+// Optional title overrides for exercise pages that already rank on page 1
+// with no clicks. Other pages keep the generic template in indexableMeta.ts.
+export const EXERCISE_TITLES: Record<string, string> = {
+  reformer_41_3: 'Long Stretch בפילאטיס רפורמר: איך מבצעים מתיחה ארוכה',
+  mat_roll_up: 'Roll Up במזרן: איך מבצעים גלגול מעלה בפילאטיס',
+};
+
 // Hand-written meta descriptions for the exercise pages with the most
 // internal links, keyed by exercise id. Every other exercise page uses the
 // generic template in indexableMeta.ts. Each one says something specific to
@@ -20,7 +27,9 @@ export const EXERCISE_DESCRIPTIONS: Record<string, string> = {
   reformer_footwork:
     'עבודת רגליים (Footwork) ברפורמר: דחיפת הקרוואג׳ מהבר לחיזוק הרגליים וליציבות האגן, תרגיל הפתיחה הקלאסי. מנחי כף רגל, נשימה ושרירים.',
   mat_roll_up:
-    'רול אפ (Roll Up) על המזרן: גלגול חוליה אחר חוליה משכיבה לישיבה, לחיזוק הבטן ולגמישות עמוד השדרה. רמה בינונית, ביצוע ונשימה.',
+    'רול אפ (Roll Up) על המזרן: גלגול חוליה אחר חוליה משכיבה לישיבה, לחיזוק הבטן ולגמישות הגב. רמה בינונית, שלבי ביצוע, נשימה ושרירים.',
+  reformer_41_3:
+    'Long Stretch ברפורמר: מתיחה ארוכה בפלאנק, דחיפת הקרוואג׳ לאחור ושמירת קו גוף ישר. שלבי ביצוע, נשימה ושרירים לתרגיל מתקדם.',
   cadillac_7_1:
     'צפרדע בקפיצי הרגליים בקדילק: כפות הרגליים ברצועות, פתיחת מפרקי הירך ועבודה על הירך הפנימית מול התנגדות קפיצים עדינה. הוראות ונשימה.',
   mat_hundred:

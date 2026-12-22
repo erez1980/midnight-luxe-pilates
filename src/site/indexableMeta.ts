@@ -1,7 +1,7 @@
 import { INITIAL_EXERCISES } from '../data';
 import type { Exercise } from '../types';
 import { APPARATUS, PUBLISH_CONDITION_TABLES, exerciseSlug } from './static/StaticPages';
-import { EXERCISE_DESCRIPTIONS } from './static/exerciseDescriptions';
+import { EXERCISE_DESCRIPTIONS, EXERCISE_TITLES } from './static/exerciseDescriptions';
 import { LANDINGS } from './static/landings';
 
 // Titles and meta descriptions for every indexable static page. Home pages
@@ -23,7 +23,7 @@ export function exerciseMetaDescription(ex: Exercise) {
 }
 
 export function exercisePageTitle(ex: Exercise) {
-  return `${ex.name}: איך מבצעים | תרגיל פילאטיס ${APPARATUS[ex.apparatus].label}`;
+  return EXERCISE_TITLES[ex.id] ?? `${ex.name}: איך מבצעים | תרגיל פילאטיס ${APPARATUS[ex.apparatus].label}`;
 }
 
 export const EXERCISES_INDEX_TITLE = 'ספריית תרגילי פילאטיס: מזרן, כיסא ומכשירים | פילאטיס בתנועה';
@@ -65,6 +65,7 @@ export function indexableStaticMeta(): StaticMeta[] {
   };
 
   for (const page of LANDINGS) {
+    if (page.noindex) continue;
     add({ path: `${page.slug}/`, title: page.title, description: page.description });
   }
   add({ path: 'exercises/', title: EXERCISES_INDEX_TITLE, description: exercisesIndexDescription() });

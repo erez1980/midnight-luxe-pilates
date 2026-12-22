@@ -29,7 +29,7 @@ export function llmsTxt(landings: Landing[]) {
 
 - [Home page (Hebrew)](${SITE_ORIGIN}/): about Rotem, classes, booking for events and studios, FAQ and contact
 - [Home page (English)](${SITE_ORIGIN}/en/): the same in English, with a focus on collaborations with activewear brands
-${landings.map((l) => `- [${l.h1}](${SITE_ORIGIN}/${l.slug}/): ${l.description}`).join('\n')}
+${landings.filter((l) => !l.noindex).map((l) => `- [${l.h1}](${SITE_ORIGIN}/${l.slug}/): ${l.description}`).join('\n')}
 - [ספריית תרגילי פילאטיס — Pilates exercise library](${SITE_ORIGIN}/exercises/): hundreds of mat, reformer, cadillac, chair and props exercises in Hebrew, each with steps, breathing and main muscles
 - [Lesson builder app](${SITE_ORIGIN}/app/): ${TOOL.intro}
 
