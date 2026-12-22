@@ -1,16 +1,16 @@
+// Optional title overrides for exercise pages that already rank on page 1
+// with no clicks. Other pages keep the generic template in indexableMeta.ts.
+export const EXERCISE_TITLES: Record<string, string> = {
+  reformer_41_3: 'Long Stretch בפילאטיס רפורמר: איך מבצעים מתיחה ארוכה',
+  mat_roll_up: 'Roll Up במזרן: איך מבצעים גלגול מעלה בפילאטיס',
+};
+
 // Hand-written meta descriptions for the exercise pages with the most
 // internal links, keyed by exercise id. Every other exercise page uses the
 // generic template in indexableMeta.ts. Each one says something specific to
 // the exercise (built from its own data in src/data.ts), so the pages don't
 // all read "how to do X step by step". Aim for 120–155 characters. The build
 // fails if a published description is under 110 or over 160.
-// Optional title overrides for exercise pages that already rank on page 1
-// with no clicks. Other pages keep the generic template in indexableMeta.ts.
-export const EXERCISE_TITLES: Record<string, string> = {
-  reformer_41_3: 'Long Stretch ברפורמר: איך מבצעים מתיחה ארוכה',
-  mat_roll_up: 'Roll Up במזרן: איך מבצעים גלגול מעלה בפילאטיס',
-};
-
 export const EXERCISE_DESCRIPTIONS: Record<string, string> = {
   chair_pushups:
     'שכיבות סמיכה על כיסא הפילאטיס, רגליים על הדוושה: תרגיל מתקדם לחזה, לתלת־ראשי ולייצוב הכתפיים. מנח פתיחה, שלבי ביצוע ונשימה.',
@@ -27,7 +27,7 @@ export const EXERCISE_DESCRIPTIONS: Record<string, string> = {
   reformer_footwork:
     'עבודת רגליים (Footwork) ברפורמר: דחיפת הקרוואג׳ מהבר לחיזוק הרגליים וליציבות האגן, תרגיל הפתיחה הקלאסי. מנחי כף רגל, נשימה ושרירים.',
   mat_roll_up:
-    'Roll Up על המזרן: גלגול חוליה אחר חוליה משכיבה לישיבה, לחיזוק הבטן ולגמישות הגב. רמה בינונית, שלבי ביצוע, נשימה ושרירים עיקריים.',
+    'רול אפ (Roll Up) על המזרן: גלגול חוליה אחר חוליה משכיבה לישיבה, לחיזוק הבטן ולגמישות הגב. רמה בינונית, שלבי ביצוע, נשימה ושרירים.',
   reformer_41_3:
     'Long Stretch ברפורמר: מתיחה ארוכה בפלאנק, דחיפת הקרוואג׳ לאחור ושמירת קו גוף ישר. שלבי ביצוע, נשימה ושרירים לתרגיל מתקדם.',
   cadillac_7_1:
